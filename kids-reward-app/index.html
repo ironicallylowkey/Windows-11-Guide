@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Star Rewards - My Reward App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="header-left">
+      <h1>Star Rewards</h1>
+    </div>
+    <div class="header-right">
+      <div class="coin-display" id="coinDisplay">
+        <span class="coin-icon">&#x1FA99;</span>
+        <span id="coinCount">0</span> Coins
+      </div>
+      <button class="btn-parent" id="parentBtn" title="Parent Settings">&#x1F512;</button>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="tabs">
+    <button class="tab active" data-tab="tasks">&#x1F4CB; My Tasks</button>
+    <button class="tab" data-tab="shop">&#x1F6D2; Reward Shop</button>
+    <button class="tab" data-tab="history">&#x1F3C6; My Trophies</button>
+  </nav>
+
+  <!-- Tasks Tab -->
+  <main>
+    <section id="tasks" class="tab-content active">
+      <h2>Things To Do</h2>
+      <p class="subtitle">Complete tasks to earn coins!</p>
+      <div id="taskList" class="card-grid"></div>
+      <div id="noTasks" class="empty-state" style="display:none;">
+        <p>No tasks yet! Ask a parent to add some.</p>
+      </div>
+    </section>
+
+    <!-- Shop Tab -->
+    <section id="shop" class="tab-content">
+      <h2>Reward Shop</h2>
+      <p class="subtitle">Spend your coins on awesome rewards!</p>
+      <div id="rewardList" class="card-grid"></div>
+      <div id="noRewards" class="empty-state" style="display:none;">
+        <p>No rewards yet! Ask a parent to add some.</p>
+      </div>
+    </section>
+
+    <!-- History Tab -->
+    <section id="history" class="tab-content">
+      <h2>My Trophies</h2>
+      <p class="subtitle">All the rewards you've earned!</p>
+      <div id="historyList" class="history-list"></div>
+      <div id="noHistory" class="empty-state" style="display:none;">
+        <p>No trophies yet! Complete tasks and buy rewards to see them here.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Parent Modal -->
+  <div id="parentModal" class="modal" style="display:none;">
+    <div class="modal-content">
+      <button class="modal-close" id="closeParentModal">&times;</button>
+
+      <!-- PIN Entry -->
+      <div id="pinEntry">
+        <h2>&#x1F512; Parent Access</h2>
+        <p>Enter your 4-digit PIN</p>
+        <div class="pin-input-row">
+          <input type="password" id="pinInput" maxlength="4" pattern="[0-9]*" inputmode="numeric" placeholder="----">
+        </div>
+        <button class="btn btn-primary" id="pinSubmit">Unlock</button>
+        <p id="pinError" class="error" style="display:none;">Wrong PIN! Try again.</p>
+        <p class="hint" id="pinHint">Default PIN: 1234</p>
+      </div>
+
+      <!-- Parent Dashboard (shown after PIN) -->
+      <div id="parentDashboard" style="display:none;">
+        <h2>&#x1F6E0; Parent Dashboard</h2>
+
+        <div class="parent-section">
+          <h3>Manage Tasks</h3>
+          <div class="form-row">
+            <input type="text" id="newTaskName" placeholder="Task name (e.g., Make bed)">
+            <input type="text" id="newTaskEmoji" placeholder="Emoji" maxlength="2" value="⭐" class="emoji-input">
+            <input type="number" id="newTaskCoins" placeholder="Coins" min="1" value="5" class="coin-input">
+            <button class="btn btn-add" id="addTaskBtn">+ Add</button>
+          </div>
+          <ul id="parentTaskList" class="parent-list"></ul>
+        </div>
+
+        <div class="parent-section">
+          <h3>Manage Rewards</h3>
+          <div class="form-row">
+            <input type="text" id="newRewardName" placeholder="Reward name (e.g., Ice cream)">
+            <input type="text" id="newRewardEmoji" placeholder="Emoji" maxlength="2" value="🎁" class="emoji-input">
+            <input type="number" id="newRewardCost" placeholder="Cost" min="1" value="20" class="coin-input">
+            <button class="btn btn-add" id="addRewardBtn">+ Add</button>
+          </div>
+          <ul id="parentRewardList" class="parent-list"></ul>
+        </div>
+
+        <div class="parent-section">
+          <h3>Settings</h3>
+          <div class="form-row">
+            <label>Change PIN:</label>
+            <input type="password" id="newPin" maxlength="4" pattern="[0-9]*" inputmode="numeric" placeholder="New PIN">
+            <button class="btn btn-secondary" id="changePinBtn">Update PIN</button>
+          </div>
+          <div class="form-row">
+            <label>Kid's Name:</label>
+            <input type="text" id="kidName" placeholder="Name">
+            <button class="btn btn-secondary" id="changeNameBtn">Update</button>
+          </div>
+          <div class="form-row">
+            <label>Adjust Coins:</label>
+            <input type="number" id="adjustCoins" placeholder="Amount" class="coin-input">
+            <button class="btn btn-secondary" id="addCoinsBtn">+ Add</button>
+            <button class="btn btn-danger" id="removeCoinsBtn">- Remove</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Celebration Overlay -->
+  <div id="celebration" class="celebration" style="display:none;">
+    <div class="celebration-content">
+      <div class="celebration-emoji" id="celebrationEmoji">🎉</div>
+      <h2 id="celebrationTitle">Great Job!</h2>
+      <p id="celebrationMsg">You earned coins!</p>
+      <button class="btn btn-primary" id="celebrationClose">Awesome!</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
