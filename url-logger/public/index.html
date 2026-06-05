@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URL Logger</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="header-left">
+      <h1>URL Logger</h1>
+      <span class="subtitle">DNS-level monitor &amp; blocker</span>
+    </div>
+    <div class="header-right">
+      <span class="live-badge"><span class="dot"></span>Live</span>
+      <button class="btn" onclick="clearLogs()">Clear Logs</button>
+    </div>
+  </header>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Queries Today</div>
+      <div class="stat-value" id="stat-total">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Blocked Today</div>
+      <div class="stat-value red" id="stat-blocked">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">New Domains Today</div>
+      <div class="stat-value amber" id="stat-new">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Total Domains Seen</div>
+      <div class="stat-value" id="stat-seen">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Blocked Domains</div>
+      <div class="stat-value" id="stat-blocklist-count">—</div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <!-- Log panel -->
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title">Query Log</span>
+        <div class="tabs">
+          <button class="tab active" data-filter="all" onclick="setFilter(this,'all')">All</button>
+          <button class="tab" data-filter="new" onclick="setFilter(this,'new')">New</button>
+          <button class="tab" data-filter="blocked" onclick="setFilter(this,'blocked')">Blocked</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Domain</th>
+              <th>Client IP</th>
+              <th>Time</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="log-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Blocklist panel -->
+    <div class="panel sidebar">
+      <div class="panel-header">
+        <span class="panel-title">Blocklist</span>
+        <span class="count" id="bl-count">0 entries</span>
+      </div>
+      <div class="blocklist-items" id="bl-items">
+        <p class="empty">No blocked domains yet.</p>
+      </div>
+      <div class="add-row">
+        <input id="bl-input" type="text" placeholder="example.com"
+          onkeydown="if(event.key==='Enter')blockFromInput()">
+        <button class="btn primary" onclick="blockFromInput()">Block</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
